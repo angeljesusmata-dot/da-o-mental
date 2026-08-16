@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ruido Mental | Archivo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #4b4b4b;
+            color: #eeeeee;
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Líneas doradas abstractas */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 50%;
+            top: -200px;
+            left: -180px;
+            transform: rotate(25deg);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 250px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -200px;
+            transform: rotate(-25deg);
+            pointer-events: none;
+        }
+
+        .linea {
+            position: fixed;
+            width: 2px;
+            height: 100vh;
+            background: linear-gradient(
+                transparent,
+                rgba(212, 175, 55, 0.35),
+                transparent
+            );
+            left: 12%;
+            transform: rotate(18deg);
+            pointer-events: none;
+        }
+
+        .linea2 {
+            position: fixed;
+            width: 2px;
+            height: 100vh;
+            background: linear-gradient(
+                transparent,
+                rgba(212, 175, 55, 0.25),
+                transparent
+            );
+            right: 15%;
+            transform: rotate(-22deg);
+            pointer-events: none;
+        }
+
+        /* Encabezado */
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mini {
+            color: #d4af37;
+            letter-spacing: 5px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            font-weight: 200;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo {
+            margin-top: 15px;
+            color: #bdbdbd;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* Contenedor */
+
+        .contenedor {
+            width: 100%;
+            max-width: 1050px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(270px, 1fr)
+            );
+
+            gap: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tarjetas */
+
+        .tarjeta {
+            background: rgba(35, 35, 35, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 18px;
+            padding: 30px;
+
+            backdrop-filter: blur(10px);
+
+            position: relative;
+            overflow: hidden;
+
+            transition: 0.4s ease;
+        }
+
+        .tarjeta::before {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            right: -45px;
+            top: -45px;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px) rotate(0.5deg);
+            border-color: rgba(212, 175, 55, 0.7);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.35),
+                0 0 25px rgba(212, 175, 55, 0.08);
+        }
+
+        .numero {
+            color: #d4af37;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta h2 {
+            font-size: 25px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta p {
+            color: #c5c5c5;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Tarjeta grande */
+
+        .grande {
+            grid-column: span 2;
+        }
+
+        .frase {
+            font-size: 28px;
+            line-height: 1.4;
+            font-weight: 200;
+            color: #f1f1f1;
+        }
+
+        .dorado {
+            color: #d4af37;
+        }
+
+        /* Botón */
+
+        .volver {
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .volver a {
+            text-decoration: none;
+        }
+
+        button {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d4af37;
+            color: #333;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Adaptación para celulares */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                letter-spacing: 5px;
+            }
+
+            .grande {
+                grid-column: span 1;
+            }
+
+            .frase {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="linea"></div>
+    <div class="linea2"></div>
+
+    <header>
+
+        <div class="mini">
+            ARCHIVO // 02
+        </div>
+
+        <h1>Ruido Mental</h1>
+
+        <p class="subtitulo">
+            pensamientos, caos y pequeñas contradicciones
+        </p>
+
+    </header>
+
+
+    <main class="contenedor">
+
+        <!-- Tarjeta grande -->
+
+        <section class="tarjeta grande">
+
+            <div class="numero">
+                001 // PENSAMIENTO
+            </div>
+
+            <div class="frase">
+                A veces la mente convierte un pequeño problema
+                en una película de <span class="dorado">tres horas.</span>
+            </div>
+
+        </section>
+
+
+        <!-- Ansiedad -->
+
+        <section class="tarjeta">
+
+            <div class="numero">
+                002 // ANSIEDAD
+            </div>
+
+            <h2>El futuro imaginario</h2>
+
+            <p>
+                Preocuparse por cosas que todavía no han ocurrido.
+                La mente intentando resolver problemas que quizá
+                nunca existan.
+            </p>
+
+        </section>
+
+
+        <!-- Frustración -->
+
+        <section class="tarjeta">
+
+            <div class="numero">
+                003 // FRUSTRACIÓN
+            </div>
+
+            <h2>Casi, pero no</h2>
+
+            <p>
+                Cuando sabes exactamente lo que quieres,
+                pero la realidad decide tomar otro camino.
+            </p>
+
+        </section>
+
+
+        <!-- Negativismo -->
+
+        <section class="tarjeta">
+
+            <div class="numero">
+                004 // NEGATIVISMO
+            </div>
+
+            <h2>El filtro oscuro</h2>
+
+            <p>
+                A veces encontramos diez cosas buenas y nuestra
+                atención decide quedarse con la única que salió mal.
+            </p>
+
+        </section>
+
+
+        <!-- Tema divertido -->
+
+        <section class="tarjeta">
+
+            <div class="numero">
+                005 // CURIOSIDAD
+            </div>
+
+            <h2>¿Por qué recordamos canciones?</h2>
+
+            <p>
+                Una canción puede quedarse atrapada en tu cabeza
+                durante horas. Felicidades: ahora tu cerebro tiene
+                su propia emisora de radio.
+            </p>
+
+        </section>
+
+
+        <!-- Tema absurdo -->
+
+        <section class="tarjeta">
+
+            <div class="numero">
+                006 // ERROR 404
+            </div>
+
+            <h2>Pensamiento no encontrado</h2>
+
+            <p>
+                Entraste a una habitación y olvidaste por qué.
+                Tu cerebro acaba de reiniciarse. Intenta nuevamente.
+            </p>
+
+        </section>
+
+
+        <!-- Reflexión -->
+
+        <section class="tarjeta grande">
+
+            <div class="numero">
+                007 // CONTRADICCIÓN
+            </div>
+
+            <div class="frase">
+                Queremos tener el control de todo,
+                pero a veces lo mejor que podemos hacer
+                es simplemente <span class="dorado">respirar.</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Botón para volver -->
+
+    <div class="volver">
+
+        <a href="index.html">
+            <button>
+                VOLVER AL INICIO
+            </button>
+        </a>
+
+    </div>
+
+</body>
+</html>
